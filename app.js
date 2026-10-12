@@ -8,6 +8,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
 
 const expressSession = require("express-session");
 const prisma = require("./lib/prisma");
@@ -49,6 +50,7 @@ app.use("/", indexRouter);
 app.use("/file", fileRouter);
 app.use("/", logoutRouter);
 app.use("/folders", folderRouter);
+app.use(express.static("public"));
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, (error) => {
