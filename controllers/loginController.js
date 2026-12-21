@@ -3,7 +3,7 @@ const getLoginForm = async (req, res) => {
     res.render("login-form", { title: "Login" });
   } catch (err) {
     console.error("Login err", err);
-    res.status(500).send("Error logging in.");
+    res.status(500).send("Error logging in.")
   }
 };
 
